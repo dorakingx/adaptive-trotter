@@ -24,7 +24,7 @@ md(r"""
 # Noise-Adaptive Trotterization for Quantum Many-Body Dynamics
 
 **Qiskit Fall Fest 2026 Hackathon (QuantumGrad) · Beyond track · BasQ Trotterization challenge (Advanced level)**
-**Team:** Adaptive Trotter (solo entry, Tomoya Hatanaka) · **Repository:** https://github.com/dorakingx/adaptive-trotter
+**Team:** Doraking (solo entry, Tomoya Hatanaka) · **Repository:** https://github.com/dorakingx/adaptive-trotter
 
 ## 1. Abstract
 

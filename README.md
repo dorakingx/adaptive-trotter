@@ -18,7 +18,7 @@ simulation **from cheap pilots instead of from the answer**, benchmarked on the 
 | Event | QuantumGrad Qiskit Fall Fest 2026 Hackathon (27–29 November 2026) |
 | Track | **Beyond** (advanced) |
 | Challenge | BasQ challenge tutorial **Trotterization**, *Advanced* level |
-| Team | Adaptive Trotter (solo entry: Tomoya Hatanaka) |
+| Team | Doraking (solo entry: Tomoya Hatanaka) |
 | Official material | <https://github.com/quantumgrad/Qiskit-Fall-Fest-2026/tree/main/QFF26-hackathon-prompts> |
 | Hacking window | all code in this repository was written on 29 November 2026 |
 

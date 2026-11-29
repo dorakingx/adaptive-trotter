@@ -1,0 +1,103 @@
+{
+ "run_id": "heldout-full-20261129-125901",
+ "experiment": "heldout",
+ "mode": "full",
+ "command": "simulation/experiments/run_experiments.py --mode full heldout",
+ "started": "2026-11-29T12:59:01.722286+09:00",
+ "git_commit": "4c0309a532692771838f4ed16b709c84ccec99e8",
+ "seed": 0,
+ "versions": {
+  "python": "3.12.3",
+  "qiskit": "2.1.2",
+  "qiskit-aer": "0.17.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "adaptive-trotter": "0.1.0",
+  "iqm-client": "37.0.0"
+ },
+ "hardware": {
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu_count": 12,
+  "cpu": "Apple M2 Pro",
+  "memory_gb": 16.0
+ },
+ "params": {
+  "J": 1.0,
+  "h": 1.0,
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "budget": 20000,
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "mirror_shots": 1000,
+  "cal_shots": 1000,
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "max_cz": 1200,
+  "n_seeds": 10,
+  "n_pilot": 6,
+  "workers": 6,
+  "groups": [
+   {
+    "name": "held-out couplings (h/J = 0.5, 1.5)",
+    "n_list": [
+     8
+    ],
+    "t_list": [
+     1.0,
+     2.5
+    ],
+    "init_list": [
+     "up",
+     "neel"
+    ],
+    "h_list": [
+     0.5,
+     1.5
+    ],
+    "noise_list": [
+     {
+      "p2": 0.001,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     },
+     {
+      "p2": 0.005,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "errors": [],
+ "runtime_seconds": 209.1394138749456,
+ "finished": "2026-11-29T13:02:30.979468+09:00",
+ "status": "ok"
+}

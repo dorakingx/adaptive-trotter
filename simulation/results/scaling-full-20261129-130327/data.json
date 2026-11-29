@@ -425,14 +425,14 @@
    "loss_fixed": 0.055633424151461865,
    "nat": "p=1, r=12",
    "loss_nat": 0.04062180514627185,
-   "pred_nat": 0.03173362960645845,
+   "pred_nat": 0.031051654509487315,
    "nat_cal": "p=1, r=12",
    "loss_nat_cal": 0.04062180514627185,
    "oracle": "p=4, r=3",
    "loss_oracle": 0.019312890378681474,
-   "seconds_all_candidates": 0.007699375040829182,
+   "seconds_all_candidates": 0.06108166603371501,
    "n_candidates": 25,
-   "pilot_seconds": 0.009218749939464033,
+   "pilot_seconds": 0.008682333980686963,
    "pilot_n": 4,
    "pilot_eps_selected": {
     "Z": 0.006161045047230271,
@@ -445,66 +445,66 @@
    "p2": 0.001,
    "fixed": "p=2, r=8",
    "loss_fixed": 0.030983507187735928,
-   "nat": "p=1, r=12",
-   "loss_nat": 0.02583270900180518,
-   "pred_nat": 0.029747856854420832,
-   "nat_cal": "p=1, r=12",
-   "loss_nat_cal": 0.02583270900180518,
+   "nat": "p=4, r=3",
+   "loss_nat": 0.01063491189031669,
+   "pred_nat": 0.019290909735142286,
+   "nat_cal": "p=4, r=3",
+   "loss_nat_cal": 0.01063491189031669,
    "oracle": "p=4, r=3",
    "loss_oracle": 0.01063491189031669,
-   "seconds_all_candidates": 0.006330332951620221,
+   "seconds_all_candidates": 0.010601041954942048,
    "n_candidates": 25,
-   "pilot_seconds": 0.018016749992966652,
+   "pilot_seconds": 0.017924000043421984,
    "pilot_n": 6,
    "pilot_eps_selected": {
-    "Z": 0.0016761145260956894,
-    "ZZ": 0.025886230741072536
+    "Z": 0.00396138412938637,
+    "ZZ": 0.026374870259601273
    },
-   "target_trotter_loss_selected": 0.007693060317673644
+   "target_trotter_loss_selected": 0.01800513084072899
   },
   {
    "n": 8,
    "p2": 0.001,
    "fixed": "p=2, r=8",
    "loss_fixed": 0.03425597491597189,
-   "nat": "p=1, r=12",
-   "loss_nat": 0.028687785042996575,
-   "pred_nat": 0.03534907839046007,
+   "nat": "p=4, r=3",
+   "loss_nat": 0.01201821371306492,
+   "pred_nat": 0.026530614870828938,
    "nat_cal": "p=1, r=8",
    "loss_nat_cal": 0.032369410643539,
    "oracle": "p=4, r=3",
    "loss_oracle": 0.01201821371306492,
-   "seconds_all_candidates": 0.0063205830520018935,
+   "seconds_all_candidates": 0.009465124923735857,
    "n_candidates": 25,
-   "pilot_seconds": 0.017435541027225554,
+   "pilot_seconds": 0.01700520794838667,
    "pilot_n": 6,
    "pilot_eps_selected": {
-    "Z": 0.0016761145260956894,
-    "ZZ": 0.025886230741072536
+    "Z": 0.00396138412938637,
+    "ZZ": 0.026374870259601273
    },
-   "target_trotter_loss_selected": 0.00833777513917708
+   "target_trotter_loss_selected": 0.02001896558949293
   },
   {
    "n": 10,
    "p2": 0.001,
    "fixed": "p=2, r=8",
    "loss_fixed": 0.03631352159275014,
-   "nat": "p=1, r=12",
-   "loss_nat": 0.03049264037951216,
-   "pred_nat": 0.03214110059253288,
+   "nat": "p=4, r=3",
+   "loss_nat": 0.012502042586649522,
+   "pred_nat": 0.022323554602872588,
    "nat_cal": "p=1, r=8",
    "loss_nat_cal": 0.03430987038189012,
    "oracle": "p=4, r=3",
    "loss_oracle": 0.012502042586649522,
-   "seconds_all_candidates": 0.00796499999705702,
+   "seconds_all_candidates": 0.009010041947476566,
    "n_candidates": 25,
-   "pilot_seconds": 0.017479707952588797,
+   "pilot_seconds": 0.01900616695638746,
    "pilot_n": 6,
    "pilot_eps_selected": {
-    "Z": 0.0016761145260956894,
-    "ZZ": 0.025886230741072536
+    "Z": 0.00396138412938637,
+    "ZZ": 0.026374870259601273
    },
-   "target_trotter_loss_selected": 0.008785524521530216
+   "target_trotter_loss_selected": 0.02113157665370146
   },
   {
    "n": 4,
@@ -513,14 +513,14 @@
    "loss_fixed": 0.17700033681294627,
    "nat": "p=1, r=6",
    "loss_nat": 0.16032422920888387,
-   "pred_nat": 0.13851310339946166,
+   "pred_nat": 0.1286338102499499,
    "nat_cal": "p=1, r=6",
    "loss_nat_cal": 0.16032422920888387,
    "oracle": "p=1, r=6",
    "loss_oracle": 0.16032422920888387,
-   "seconds_all_candidates": 0.0061316670617088675,
+   "seconds_all_candidates": 0.008419667021371424,
    "n_candidates": 25,
-   "pilot_seconds": 0.00842841702979058,
+   "pilot_seconds": 0.008519708062522113,
    "pilot_n": 4,
    "pilot_eps_selected": {
     "Z": 0.022060852745308814,
@@ -535,14 +535,14 @@
    "loss_fixed": 0.1307347702681665,
    "nat": "p=1, r=6",
    "loss_nat": 0.10868939344998405,
-   "pred_nat": 0.12784365636147163,
+   "pred_nat": 0.13281462492144044,
    "nat_cal": "p=1, r=6",
    "loss_nat_cal": 0.10868939344998405,
    "oracle": "p=1, r=6",
    "loss_oracle": 0.10868939344998405,
-   "seconds_all_candidates": 0.005588624975644052,
+   "seconds_all_candidates": 0.0056978329084813595,
    "n_candidates": 25,
-   "pilot_seconds": 0.017564042005687952,
+   "pilot_seconds": 0.01783591601997614,
    "pilot_n": 6,
    "pilot_eps_selected": {
     "Z": 0.007249996292081177,
@@ -557,14 +557,14 @@
    "loss_fixed": 0.14257659606989376,
    "nat": "p=1, r=6",
    "loss_nat": 0.11912335649540849,
-   "pred_nat": 0.1338015972023225,
-   "nat_cal": "p=1, r=6",
-   "loss_nat_cal": 0.11912335649540849,
+   "pred_nat": 0.13863138077022358,
+   "nat_cal": "p=1, r=4",
+   "loss_nat_cal": 0.1370222943827545,
    "oracle": "p=1, r=6",
    "loss_oracle": 0.11912335649540849,
-   "seconds_all_candidates": 0.0061586659867316484,
+   "seconds_all_candidates": 0.006532082916237414,
    "n_candidates": 25,
-   "pilot_seconds": 0.017346833017654717,
+   "pilot_seconds": 0.016995416022837162,
    "pilot_n": 6,
    "pilot_eps_selected": {
     "Z": 0.007249996292081177,
@@ -579,14 +579,14 @@
    "loss_fixed": 0.149980291262065,
    "nat": "p=1, r=6",
    "loss_nat": 0.12550937193017117,
-   "pred_nat": 0.13721786390318086,
+   "pred_nat": 0.14196110998440944,
    "nat_cal": "p=1, r=4",
    "loss_nat_cal": 0.14428102363735573,
    "oracle": "p=1, r=6",
    "loss_oracle": 0.12550937193017117,
-   "seconds_all_candidates": 0.007148041040636599,
+   "seconds_all_candidates": 0.011155957938171923,
    "n_candidates": 25,
-   "pilot_seconds": 0.020594792091287673,
+   "pilot_seconds": 0.017693790956400335,
    "pilot_n": 6,
    "pilot_eps_selected": {
     "Z": 0.007249996292081177,
@@ -601,7 +601,7 @@
    "loss_fixed": 0.04073451444773982,
    "trajectory": true,
    "shots": 2000,
-   "seconds": 2.9400182919343933
+   "seconds": 2.029255000059493
   },
   {
    "n": 12,
@@ -610,7 +610,7 @@
    "loss_fixed": 0.15439551653448946,
    "trajectory": true,
    "shots": 2000,
-   "seconds": 2.893718791892752
+   "seconds": 2.041616249945946
   },
   {
    "n": 14,
@@ -619,7 +619,7 @@
    "loss_fixed": 0.03811119206100124,
    "trajectory": true,
    "shots": 2000,
-   "seconds": 11.334274458000436
+   "seconds": 8.504846666939557
   },
   {
    "n": 14,
@@ -628,7 +628,7 @@
    "loss_fixed": 0.16177836498113282,
    "trajectory": true,
    "shots": 2000,
-   "seconds": 10.772490290924907
+   "seconds": 8.876188207999803
   },
   {
    "n": 16,
@@ -637,7 +637,7 @@
    "loss_fixed": 0.04005876218992403,
    "trajectory": true,
    "shots": 2000,
-   "seconds": 18.09366350003984
+   "seconds": 15.24980933405459
   },
   {
    "n": 16,
@@ -646,154 +646,154 @@
    "loss_fixed": 0.16007506630245255,
    "trajectory": true,
    "shots": 2000,
-   "seconds": 17.970868750009686
+   "seconds": 15.494472709018737
   }
  ],
  "runtime": [
   {
    "n": 4,
    "method": "exact state vector",
-   "seconds": 0.0009743330301716924
+   "seconds": 0.00027941702865064144
   },
   {
    "n": 6,
    "method": "exact state vector",
-   "seconds": 0.0007901249919086695
+   "seconds": 0.00037533289287239313
   },
   {
    "n": 8,
    "method": "exact state vector",
-   "seconds": 0.005773790995590389
+   "seconds": 0.004435083013959229
   },
   {
    "n": 10,
    "method": "exact state vector",
-   "seconds": 0.15296283294446766
+   "seconds": 0.11747850000392646
   },
   {
    "n": 12,
    "method": "exact state vector",
-   "seconds": 0.044824916985817254
+   "seconds": 0.033591666957363486
   },
   {
    "n": 14,
    "method": "exact state vector",
-   "seconds": 0.1221477088984102
+   "seconds": 0.12181049992796034
   },
   {
    "n": 16,
    "method": "exact state vector",
-   "seconds": 0.6121527499053627
+   "seconds": 0.47518700000364333
   },
   {
    "n": 18,
    "method": "exact state vector",
-   "seconds": 5.153246874921024
+   "seconds": 4.14132824994158
   },
   {
    "n": 20,
    "method": "exact state vector",
-   "seconds": 24.208492791978642
+   "seconds": 20.47449820791371
   },
   {
    "n": 8,
    "method": "free fermion",
-   "seconds": 0.004625707981176674
+   "seconds": 0.06130675005260855
   },
   {
    "n": 16,
    "method": "free fermion",
-   "seconds": 0.0015830000629648566
+   "seconds": 0.0065897919703274965
   },
   {
    "n": 32,
    "method": "free fermion",
-   "seconds": 0.002876583021134138
+   "seconds": 0.013729749945923686
   },
   {
    "n": 64,
    "method": "free fermion",
-   "seconds": 0.007059541996568441
+   "seconds": 0.035814458038657904
   },
   {
    "n": 128,
    "method": "free fermion",
-   "seconds": 0.012617166037671268
+   "seconds": 0.011646333965472877
   },
   {
    "n": 256,
    "method": "free fermion",
-   "seconds": 0.08655241690576077
+   "seconds": 0.049180832924321294
   },
   {
    "n": 4,
-   "method": "density matrix (all 25 candidates, p2=0.001)",
-   "seconds": 0.007699375040829182
+   "method": "density matrix (one circuit, p=2, r=8, p2=0.001)",
+   "seconds": 0.005264500039629638
   },
   {
    "n": 6,
-   "method": "density matrix (all 25 candidates, p2=0.001)",
-   "seconds": 0.006330332951620221
+   "method": "density matrix (one circuit, p=2, r=8, p2=0.001)",
+   "seconds": 0.02710783400107175
   },
   {
    "n": 8,
-   "method": "density matrix (all 25 candidates, p2=0.001)",
-   "seconds": 0.0063205830520018935
+   "method": "density matrix (one circuit, p=2, r=8, p2=0.001)",
+   "seconds": 0.05099270900245756
   },
   {
    "n": 10,
-   "method": "density matrix (all 25 candidates, p2=0.001)",
-   "seconds": 0.00796499999705702
+   "method": "density matrix (one circuit, p=2, r=8, p2=0.001)",
+   "seconds": 0.6711186249740422
   },
   {
    "n": 4,
-   "method": "density matrix (all 25 candidates, p2=0.01)",
-   "seconds": 0.0061316670617088675
+   "method": "density matrix (one circuit, p=2, r=8, p2=0.01)",
+   "seconds": 0.004621334024704993
   },
   {
    "n": 6,
-   "method": "density matrix (all 25 candidates, p2=0.01)",
-   "seconds": 0.005588624975644052
+   "method": "density matrix (one circuit, p=2, r=8, p2=0.01)",
+   "seconds": 0.02669004211202264
   },
   {
    "n": 8,
-   "method": "density matrix (all 25 candidates, p2=0.01)",
-   "seconds": 0.0061586659867316484
+   "method": "density matrix (one circuit, p=2, r=8, p2=0.01)",
+   "seconds": 0.046003750059753656
   },
   {
    "n": 10,
-   "method": "density matrix (all 25 candidates, p2=0.01)",
-   "seconds": 0.007148041040636599
+   "method": "density matrix (one circuit, p=2, r=8, p2=0.01)",
+   "seconds": 0.6905967920320109
   },
   {
    "n": 12,
    "method": "trajectories (2000 shots, p2=0.001)",
-   "seconds": 2.94002212502528
+   "seconds": 2.029258583090268
   },
   {
    "n": 12,
    "method": "trajectories (2000 shots, p2=0.01)",
-   "seconds": 2.8937228329014033
+   "seconds": 2.0416187919909135
   },
   {
    "n": 14,
    "method": "trajectories (2000 shots, p2=0.001)",
-   "seconds": 11.33429716702085
+   "seconds": 8.504853207967244
   },
   {
    "n": 14,
    "method": "trajectories (2000 shots, p2=0.01)",
-   "seconds": 10.772506083012559
+   "seconds": 8.876198082929477
   },
   {
    "n": 16,
    "method": "trajectories (2000 shots, p2=0.001)",
-   "seconds": 18.093667792039923
+   "seconds": 15.24981312500313
   },
   {
    "n": 16,
    "method": "trajectories (2000 shots, p2=0.01)",
-   "seconds": 17.970892666024156
+   "seconds": 15.49448274995666
   }
  ]
 }

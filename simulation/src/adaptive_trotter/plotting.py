@@ -138,7 +138,7 @@ def fig3_noise_optimum(data: Dict[str, Any], t: Optional[float] = None) -> plt.F
         if p2 > 0:
             i = int(np.argmin(y))
             ax.plot(x[i], y[i], marker="*", ms=11, color=c, mec=INK, mew=0.6, zorder=5)
-    ax.set_xscale("log", base=2); ax.set_xlabel("Trotter steps r"); ax.set_ylabel("Total error (RMSE of local observables)")
+    ax.set_xscale("log", base=2); ax.set_xlabel("Trotter steps r"); ax.set_ylabel("Total error (RMSE)")
     ax.set_title(f"2nd order, t = {t:g}:  ★ = optimum", fontsize=8.5, color=INK2); ax.legend(loc="lower left", ncol=2)
     _panel(ax, "a")
 
@@ -154,7 +154,7 @@ def fig3_noise_optimum(data: Dict[str, Any], t: Optional[float] = None) -> plt.F
             ax.loglog(xs[ok], ym[ok], color=c, ls=ls, lw=1.2, label=f"p = {order} model")
     ax.set_yscale("log", base=2); ax.set_xlabel("Two-qubit depolarizing strength ε"); ax.set_ylabel("Optimal number of steps r*")
     ax.set_title(r"Model: $r^* = (pA_pt^{p+1}/B_p\varepsilon)^{1/(p+1)}$", fontsize=8.5, color=INK2)
-    ax.legend(ncol=2, loc="upper right"); _panel(ax, "b")
+    ax.set_ylim(top=ax.get_ylim()[1] * 3.0); ax.legend(ncol=3, loc="upper right", fontsize=6.3, columnspacing=0.8, handlelength=1.6); _panel(ax, "b")
 
     ax = axes[2]
     for order in (1, 2, 4):
@@ -197,7 +197,10 @@ def adaptive_summary(data: Dict[str, Any], group: Optional[str] = None) -> Dict[
                   "gmean_ratio_to_best_fixed": float(np.exp(np.mean(np.log(vals / best_fixed)))),
                   "gmean_ratio_to_tutorial_rule": float(np.exp(np.mean(np.log(vals / lt1)))),
                   "win_rate_vs_best_fixed": float(np.mean(vals < best_fixed)),
-                  "win_rate_vs_worst_fixed": float(np.mean(vals < worst_fixed)), "n_conditions": len(conds)}
+                  "win_rate_vs_worst_fixed": float(np.mean(vals < worst_fixed)),
+                  "win_rate_vs_tutorial_rule": float(np.mean(vals < lt1)),
+                  "win_rate_vs_zne_recipe": float(np.mean(vals < np.array([c["summary"]["Fixed ST2 + ZNE"]["mean"] for c in conds]))),
+                  "n_conditions": len(conds)}
     return out
 
 
@@ -218,7 +221,7 @@ def fig4_baselines(data: Dict[str, Any], group: str = "depolarizing+readout") ->
     ax.set_yticks(range(len(names))); ax.set_yticklabels(names, fontsize=7.8)
     ax.set_xlabel(f"Geometric-mean error over {len(conds)} conditions"); ax.grid(axis="y", visible=False)
     ax.set_xlim(0, max(vals) * 1.18)
-    ax.axhline(2.5, color=AXIS, lw=0.8); ax.text(max(vals) * 1.16, 2.6, "with error mitigation ↓", ha="right", va="bottom", fontsize=7, color=MUTED)
+    ax.axhline(2.5, color=AXIS, lw=0.8); ax.text(max(vals) * 1.16, 2.38, "with error mitigation ↓", ha="right", va="top", fontsize=7, color=MUTED)
     _panel(ax, "a")
 
     p2s = sorted({c["condition"]["noise"]["p2"] for c in conds})
@@ -307,7 +310,7 @@ def fig6_scaling(data: Dict[str, Any]) -> plt.Figure:
         sub = sorted([x for x in data["free_fermion"] if (x["order"], x["r"]) == (order, r)], key=lambda x: x["n"])
         ax.semilogy([x["n"] for x in sub], [x["rmse_X"] for x in sub], ls=ls, color=c, label=f"p = {order}, r = {r}")
     ax.set_xscale("log", base=2); ax.set_xlabel("Chain length N"); ax.set_ylabel(r"Trotter RMSE of $\langle X_i\rangle$")
-    ax.set_title("Noiseless: markers = state vector,\nlines = free fermions (exact)", fontsize=8, color=INK2); ax.legend(); _panel(ax, "a")
+    ax.set_title("Noiseless: markers = state vector,\nlines = free fermions (exact)", fontsize=8, color=INK2); ax.legend(loc="lower left"); _panel(ax, "a")
 
     ax = axes[1]
     p2s = sorted({x["p2"] for x in data["noisy"]})
@@ -320,7 +323,7 @@ def fig6_scaling(data: Dict[str, Any]) -> plt.Figure:
         tr = sorted([x for x in data["noisy"] if x["p2"] == p2 and x.get("trajectory")], key=lambda x: x["n"])
         if tr:
             ax.semilogy([x["n"] for x in tr], [x["loss_fixed"] for x in tr], color=c, marker="o", ls="none", ms=6, mew=1.2, mfc=c, alpha=0.55)
-    ax.set_xlabel("Chain length N"); ax.set_ylabel("Total error (RMSE of local observables)")
+    ax.set_xlabel("Chain length N"); ax.set_ylabel("Total error (RMSE)")
     ax.set_title("Noisy: density matrix (N ≤ 10),\nfilled = trajectories (finite shots)", fontsize=8, color=INK2); ax.legend(fontsize=6.3, ncol=1); _panel(ax, "b")
 
     ax = axes[2]
@@ -336,7 +339,7 @@ def fig6_scaling(data: Dict[str, Any]) -> plt.Figure:
         ax.loglog(xs, [max(agg[v], 1e-4) for v in xs], marker=mk, color=c, label=key)
     ax.set_xscale("log", base=2); ax.set_xlabel("Chain length N"); ax.set_ylabel("Wall-clock time (s)")
     ax.set_title("Classical cost of the references", fontsize=8, color=INK2); ax.legend(); _panel(ax, "c")
-    fig.suptitle("System-size scaling (TFIM, t = 2): local-observable errors are nearly size independent, classical cost is not", y=1.04, fontsize=10)
+    fig.suptitle("System-size scaling (TFIM, t = 2): local-observable errors do not grow with N, the classical cost of references does", y=1.04, fontsize=10)
     fig.tight_layout()
     return fig
 
@@ -370,7 +373,7 @@ def fig7_cost_accuracy(orders: Dict[str, Any], sweep: Dict[str, Any], t: Optiona
         best = min([r for r in rows if r["t"] == t and r["p2"] == p2], key=lambda r: r["loss_all"])
         ax.plot(best["cz"], best["loss_all"], marker="*", ms=13, color=YELLOW, mec=INK, mew=0.7, zorder=6, label="global optimum")
         ax.set_ylim(bottom=max(1e-4, best["loss_all"] / 6)); ax.set_xlabel("CZ gates"); ax.set_ylabel("Total error (RMSE)")
-        ax.set_title(f"ε = {_g(p2)}, t = {t:g}  (dotted: noiseless)", fontsize=8.5, color=INK2); ax.legend(loc="upper center", ncol=2); _panel(ax, letter)
+        ax.set_title(f"ε = {_g(p2)}, t = {t:g}  (dotted: noiseless)", fontsize=8.5, color=INK2); ax.legend(loc="lower left"); _panel(ax, letter)
     fig.suptitle("Circuit cost vs accuracy: noise turns the monotone Trotter curve into a U-shaped trade-off", y=1.04, fontsize=10)
     fig.tight_layout()
     return fig

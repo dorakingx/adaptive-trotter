@@ -47,7 +47,35 @@ receives the same shot budget (pilot shots are charged to NAT).
 
 **Main findings** (all numbers are produced by the cells below; the committed outputs are the *full* mode):
 
-* MAIN_FINDINGS_PLACEHOLDER
+* **Product formulas (noiseless, $N\le20$).** Fitted convergence exponents match theory (state infidelity
+  $\propto r^{-2p}$: 1.98 / 4.03 / 8.11 for $p=1,2,4$ at $N=12$). For $Z$-basis product states and $Z$-diagonal
+  observables the first-order formula is *exactly* as accurate as the second-order one (an identity we prove and
+  unit-test), with one two-qubit layer fewer. Merging commuting layers cuts the CZ count of the 2nd/4th-order
+  formulas by up to 49 %.
+* **Noise moves the optimum.** With depolarizing strength $\varepsilon$ per CZ ($N=8$), the best order changes
+  from 4th ($\varepsilon=10^{-4}$) to 2nd ($10^{-3}$) to 1st ($\ge5\times10^{-3}$), and the optimal step number falls with
+  $\varepsilon$ roughly as $\varepsilon^{-1/(p+1)}$; the simple two-term model reproduces the trend, but only to
+  within a factor of about 3 in $r^*$ for $\varepsilon\le5\times10^{-3}$; at $\varepsilon=10^{-2}$ no linear-response regime is left to fit.
+* **NAT vs fixed rules (40 conditions, $N=8$, 20 000 shots per method, 10 seeds; geometric-mean RMSE of local
+  observables).** Tutorial rule (1st order, $\delta=0.2$): 0.080. NAT without mitigation: **0.058** (−28 %), within
+  8 % of the oracle (0.053), better than the tutorial rule in 93 % of the conditions. Ablations: single-size
+  pilot 0.074, sign-agnostic predictor 0.068.
+* **With error mitigation.** Fixed 2nd order + ZNE: 0.040. **NAT + EM: 0.024** (−41 %; better in 82 % of the
+  conditions); oracle + EM: 0.017. So a gap of 1.35× to the oracle remains.
+* **Held-out check** (16 conditions with other couplings, run once after the method was frozen): NAT 0.075 vs
+  0.091 (tutorial rule), 1.14× oracle; NAT + EM 0.022 vs 0.030 (fixed ZNE recipe), 1.09× oracle.
+* **Size transfer.** For $N=10$ with pilots of at most 6 qubits, NAT is within 1 % of the oracle (4 conditions).
+* **Where it fails.** Under coherent CZ over-rotation the mirror pilot is blind and NAT + EM is up to 4.6× *worse*
+  than the fixed ZNE recipe; under amplitude damping at late times it is on par or worse. A naive
+  single-size pilot failed badly at $t=4$ during development (kept as an ablation).
+* **Floquet (kicked Ising, $N=8$, $\varepsilon=5\times10^{-3}$).** After 30 periods (420 CZ) the raw magnetization is
+  0.24 against an exact 0.68; depth-adaptive mitigation returns $0.64\pm0.02$. Over 30 periods the adaptive
+  choice (RMSE 0.076) beats every single mitigation setting (best: 0.088).
+* **Verification without diagonalization.** State vector and free-fermion solver agree to $3\times10^{-14}$ at
+  $N=20$; an MPS at $N=50$ converges to the exact free-fermion values to $7\times10^{-7}$ at bond dimension 128.
+* **IQM Garnet (virtual, from today's median calibration).** NAT + EM 0.032 vs 0.044 (fixed ZNE recipe) vs 0.101
+  (tutorial rule, raw); choosing the best instead of the worst 8-qubit chain by calibration score lowers the
+  NAT + EM error from 0.038 to 0.026 at $t=1$.
 
 **Scope and honesty statement.** All results are *classical simulations* (Qiskit Aer density-matrix /
 state-vector / MPS, plus an exact free-fermion solver). **No circuit was executed on real hardware**: the IQM
@@ -306,19 +334,23 @@ fourth-order formulas.
 code(r"""
 rows = [[c["order"], c["r"], c["cz_unmerged"], c["n_2q"], c["depth_2q"], c["n_1q"], c["negative_layers"]] for c in d_orders["cost"]]
 table(rows, ["order p", "steps r", "CZ (naive)", "CZ (merged, compiled)", "two-qubit depth", "1q gates", "negative-time layers"])
-target = 1e-4
 rows = []
-for p in (1, 2, 4):
-    ok = sorted([r for r in d_orders["rows"] if r["n"] == nmax and r["order"] == p and r["infidelity"] < target], key=lambda r: r["cz"])
-    rows.append([p, ok[0]["r"] if ok else "> 64", ok[0]["cz"] if ok else "—", ok[0]["infidelity"] if ok else "—"])
-print(f"Cheapest setting reaching state infidelity < {target:g} (N = {nmax}, t = 2, noiseless):")
-table(rows, ["order p", "steps r", "CZ gates", "infidelity"])
+for target in (1e-2, 1e-4, 1e-6, 1e-8):
+    row = [f"{target:g}"]
+    for p in (1, 2, 4):
+        ok = sorted([r for r in d_orders["rows"] if r["n"] == nmax and r["order"] == p and r["infidelity"] < target], key=lambda r: r["cz"])
+        row.append(f'{ok[0]["cz"]} CZ (r = {ok[0]["r"]})' if ok else "not reached (r ≤ 64)")
+    rows.append(row)
+print(f"Cheapest setting on the power-of-two grid reaching a target state infidelity (N = {nmax}, t = 2, noiseless):")
+table(rows, ["target infidelity", "1st order", "2nd order", "4th order"])
 """)
 
 md(r"""
 *Answer to the beginner question "does the higher-order formula reach a given accuracy with fewer gates?"* —
-Yes at tight accuracy targets (table above and Fig. 7a): the fourth-order formula needs several times fewer CZ gates
-for an infidelity of $10^{-4}$. At loose targets, or under noise, the cheaper low-order formulas win (§7).
+It depends on the target (table above and Fig. 7a). For loose and moderate targets (infidelity $10^{-2}$–$10^{-4}$)
+the second-order formula is as cheap as or cheaper than the fourth-order one; the extra cost per step (5 two-qubit
+layers) pays off only at tight targets ($\le10^{-6}$), which the lower orders do not reach on this grid. Under
+noise such tight targets are out of reach anyway, which is why low orders win on today's hardware (§7).
 
 ### 4.2 Intermediate level — recover physics the noise is trying to hide
 
@@ -484,6 +516,8 @@ for name in ("trotter_orders", "noise_sweep", "adaptive", "heldout", "floquet", 
     m = get(name)["meta"]
     rows.append([name, m["run_id"], m["git_commit"][:10], f'{m["runtime_seconds"]:.1f}', m["status"], len(m["errors"])])
 table(rows, ["experiment", "run id", "git commit", "runtime (s)", "status", "logged errors"])
+print("Note: runtimes of re-runs benefit from the on-disk cache of simulated outcome distributions (simulation/results/cache, not in git).\n"
+      "Cold-cache full-mode runtimes on the M2 Pro: adaptive 737 s (6 worker processes), noise_sweep 543 s, floquet 433 s, scaling 180 s.")
 m = get("adaptive")["meta"]
 print("versions:", m["versions"]); print("hardware:", m["hardware"])
 a = cfg["adaptive"]
@@ -543,6 +577,8 @@ for g in groups:
     table([[m, v["gmean_loss"], v["gmean_ratio_to_oracle"], v["gmean_ratio_to_tutorial_rule"], v["gmean_ratio_to_best_fixed"], f'{100 * v["win_rate_vs_best_fixed"]:.0f} %']
            for m, v in s.items()],
           ["method", "error (geo. mean)", "÷ matching oracle", "÷ tutorial rule (LT1, δ=0.2)", "÷ best fixed rule per condition", "beats best fixed rule in"])
+    print(f"   NAT beats the tutorial rule in {100 * s['NAT (mirror pilot)']['win_rate_vs_tutorial_rule']:.0f} % of the conditions; "
+          f"NAT + EM beats fixed ST2 + ZNE in {100 * s['NAT + EM']['win_rate_vs_zne_recipe']:.0f} %.")
 """)
 
 code(r"""

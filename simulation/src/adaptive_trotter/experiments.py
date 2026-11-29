@@ -420,7 +420,11 @@ def exp_scaling(p: Dict[str, Any]) -> Dict[str, Any]:
                                  "seconds_all_candidates": t_all, "n_candidates": len(cands),
                                  "pilot_seconds": pilot.seconds, "pilot_n": pilot.n_pilot,
                                  "pilot_eps_selected": pilot.eps[sel.cand], "target_trotter_loss_selected": loss(trotter_observables(prob, sel.cand), ref)})
-            out["runtime"].append({"n": n, "method": f"density matrix (all {len(cands)} candidates, p2={p2:g})", "seconds": t_all})
+            # honest cold timing of ONE noisy circuit (the on-disk cache makes t_all meaningless on re-runs)
+            cc_fixed = C.compile_native(C.trotter_circuit(n, J, h, t, fixed.r, fixed.order, init))
+            t0 = time.perf_counter()
+            run_probabilities(cc_fixed, depolarizing(p2))
+            out["runtime"].append({"n": n, "method": f"density matrix (one circuit, {fixed.label()}, p2={p2:g})", "seconds": time.perf_counter() - t0})
     # (d) trajectory sampling beyond density-matrix reach (statistical error only)
     for n in p.get("n_trajectory", []):
         prob = Problem(n=n, J=J, h=h, t=t, init=init)

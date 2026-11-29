@@ -146,6 +146,9 @@ paper/                    LaTeX manuscript (not tracked in this repository; mana
   reproducible (tested).
 * Selection and scoring use disjoint random streams; the exact solution of the target enters only the scoring
   and the oracle baselines.
+* The `git_commit` fields in `meta.json` are the working-tree commits at run time (`-dirty` = uncommitted changes
+  present). The history was rewritten once before publication to remove files containing local paths, so hashes
+  other than the first commit no longer resolve; the recorded parameters and code state are otherwise unchanged.
 * Simulated outcome distributions are cached in `simulation/results/cache/` (git-ignored); delete it for a cold run.
 * The notebook was executed end to end in both modes; quick mode was additionally run from a fresh clone in a
   fresh virtual environment.

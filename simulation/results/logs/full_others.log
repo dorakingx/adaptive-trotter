@@ -1,0 +1,6 @@
+[full] trotter_orders: ok in 57.1s -> trotter_orders-full-20261129-123548
+[full] noise_sweep: ok in 543.1s -> noise_sweep-full-20261129-123645
+[full] attenuation: ok in 64.5s -> attenuation-full-20261129-124549
+[full] symmetry: ok in 13.5s -> symmetry-full-20261129-124653
+[full] scaling: ok in 180.3s -> scaling-full-20261129-124707
+[full] floquet: ok in 81.9s -> floquet-full-20261129-125007

@@ -1,0 +1,4 @@
+[full] adaptive: ok in 17.2s -> adaptive-full-20261129-125518
+[full] scaling: ok in 118.6s -> scaling-full-20261129-125535
+[full] hardware_model: ok in 17.4s -> hardware_model-full-20261129-125734
+[full] recover_curve: ok in 21.0s -> recover_curve-full-20261129-125751

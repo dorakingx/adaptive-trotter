@@ -1,0 +1,92 @@
+{
+ "run_id": "floquet-full-20261129-125007",
+ "experiment": "floquet",
+ "mode": "full",
+ "command": "simulation/experiments/run_experiments.py --mode full trotter_orders noise_sweep attenuation symmetry scaling floquet",
+ "started": "2026-11-29T12:50:07.369836+09:00",
+ "git_commit": "84190f06ff96794da28e122fd1c131fa4b2998b1-dirty",
+ "seed": 0,
+ "versions": {
+  "python": "3.12.3",
+  "qiskit": "2.1.2",
+  "qiskit-aer": "0.17.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "adaptive-trotter": "0.1.0",
+  "iqm-client": "37.0.0"
+ },
+ "hardware": {
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu_count": 12,
+  "cpu": "Apple M2 Pro",
+  "memory_gb": 16.0
+ },
+ "params": {
+  "J": 1.0,
+  "h": 1.0,
+  "init": "up",
+  "tau_z": 0.7853981633974483,
+  "tau_x": 0.35,
+  "n_noisy": 8,
+  "n_periods": 30,
+  "shots": 8192,
+  "n_seeds": 10,
+  "cal_shots": 2000,
+  "mirror_shots": 2000,
+  "noise": {
+   "p2": 0.005,
+   "readout": [
+    0.01,
+    0.02
+   ]
+  },
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   8,
+   15
+  ],
+  "sweep_periods": 5,
+  "theta_h_list": [
+   0.0,
+   0.19634954084936207,
+   0.39269908169872414,
+   0.5890486225480862,
+   0.7853981633974483,
+   0.9817477042468103,
+   1.1780972450961724,
+   1.3744467859455345,
+   1.5707963267948966
+  ],
+  "n_statevector": 20,
+  "n_periods_big": 30,
+  "n_free_fermion": [
+   20,
+   50,
+   100
+  ],
+  "n_mps": 50,
+  "n_periods_mps": 12,
+  "mps_periods": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12
+  ],
+  "mps_bond_dims": [
+   8,
+   16,
+   32,
+   64
+  ]
+ },
+ "errors": [],
+ "runtime_seconds": 81.84581795800477,
+ "finished": "2026-11-29T12:51:29.310481+09:00",
+ "status": "ok"
+}

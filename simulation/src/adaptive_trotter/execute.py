@@ -25,6 +25,13 @@ from .noise import NoiseSpec
 from .schedule import floquet_schedule, trotter_schedule
 
 
+#: number of OpenMP threads Aer may use (0 = all cores); lowered inside worker pools
+AER_THREADS = int(os.environ.get("ADAPTIVE_TROTTER_AER_THREADS", "0"))
+
+#: process-wide cache of compiled (transpiled) circuits, shared by all Runner instances
+_COMPILED: Dict[str, QuantumCircuit] = {}
+
+
 # ----------------------------------------------------------------------------- Aer wrappers
 def run_probabilities(compiled: Sequence[QuantumCircuit], noise: Optional[NoiseSpec] = None,
                       method: Optional[str] = None) -> List[np.ndarray]:
@@ -34,7 +41,8 @@ def run_probabilities(compiled: Sequence[QuantumCircuit], noise: Optional[NoiseS
     nm = noise.build() if noise is not None else None
     if method is None:
         method = "statevector" if nm is None else "density_matrix"
-    backend = AerSimulator(method=method, noise_model=nm) if nm is not None else AerSimulator(method=method)
+    opts = {"max_parallel_threads": AER_THREADS}
+    backend = AerSimulator(method=method, noise_model=nm, **opts) if nm is not None else AerSimulator(method=method, **opts)
     jobs = []
     for qc in circs:
         q = qc.copy()
@@ -79,7 +87,10 @@ def confusion_matrix(e0: float, e1: float) -> np.ndarray:
     return np.array([[1 - e0, e1], [e0, 1 - e1]])
 
 
-def apply_readout_error(probs: np.ndarray, n: int, readout: Tuple[float, float]) -> np.ndarray:
+def apply_readout_error(probs: np.ndarray, n: int, readout) -> np.ndarray:
+    """Classical readout channel.  ``readout`` is (e0, e1) for all qubits or a per-qubit sequence of pairs."""
+    if isinstance(readout[0], (tuple, list)):
+        return apply_per_qubit(probs, [confusion_matrix(*r) for r in readout])
     if readout[0] == 0 and readout[1] == 0:
         return probs
     return apply_per_qubit(probs, [confusion_matrix(*readout)] * n)
@@ -115,7 +126,6 @@ class Runner:
         self.method = method
         self._mem: Dict[str, np.ndarray] = {}
         self._cost: Dict[str, dict] = {}
-        self._compiled: Dict[str, QuantumCircuit] = {}
         self.sim_seconds = 0.0
         self.n_simulated = 0
         if cache_dir:
@@ -150,13 +160,13 @@ class Runner:
         return C.schedule_circuit(n, sched, J, h, hz, init)
 
     def compiled(self, task, scale: int = 1, basis: str = "Z") -> QuantumCircuit:
-        key = repr((task, basis))
-        if key not in self._compiled:
+        key = repr((task, basis, self.optimization_level))
+        if key not in _COMPILED:
             qc = C.add_basis_rotation(self.logical_circuit(task), basis)
-            if len(self._compiled) > 64:
-                self._compiled.clear()
-            self._compiled[key] = C.compile_native(qc, optimization_level=self.optimization_level)
-        return C.fold_two_qubit_gates(self._compiled[key], scale)
+            if len(_COMPILED) > 400:
+                _COMPILED.clear()
+            _COMPILED[key] = C.compile_native(qc, optimization_level=self.optimization_level)
+        return C.fold_two_qubit_gates(_COMPILED[key], scale)
 
     def cost(self, task, scale: int = 1) -> dict:
         key = repr((task, scale, self.optimization_level))

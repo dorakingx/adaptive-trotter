@@ -9,7 +9,8 @@ from adaptive_trotter import mitigation as M
 from adaptive_trotter import statevector as sv
 from adaptive_trotter.adaptive import (Candidate, Problem, attenuation_from_calibration, benchmark_condition,
                                        candidate_grid, exact_observables, fit_attenuation, loss,
-                                       mirror_attenuation, pilot_trotter_table, predict_error, run_setting, select)
+                                       mirror_attenuation, pilot_trotter_table, predict_error, run_setting, select,
+                                       trotter_observables)
 from adaptive_trotter.execute import Runner, apply_readout_error, run_probabilities, sample
 from adaptive_trotter.noise import NoiseSpec, coherent, depolarizing, thermal
 from adaptive_trotter.schedule import trotter_schedule
@@ -126,9 +127,29 @@ def test_selector_prefers_shallower_circuits_at_higher_noise():
     for p2 in (1e-5, 1e-3, 3e-2):
         sel = select(cands, attenuation_from_calibration(N, p2, p2 / 10), pilot, N, 10**6)
         layers.append(sel.cand.zz_layers)
-        assert set(sel.predicted) == {"trotter", "bias", "stat", "total"}
+        assert {"trotter", "bias", "stat", "total"} <= set(sel.predicted)
     assert layers[0] > layers[1] > layers[2]
     assert predict_error(Candidate(2, 4), attenuation_from_calibration(N, 0.0), pilot, N, 10**9)["bias"] == 0.0
+
+
+def test_conservative_pilot_is_never_below_the_naive_one_and_signed_predictor_reduces_to_quadrature():
+    prob = Problem(n=8, t=4.0)
+    cands = candidate_grid(steps=(2, 4, 6, 8, 16), n=8)
+    naive = pilot_trotter_table(prob, cands, n_pilot=6, sizes=(6,), envelope=False)
+    cons = pilot_trotter_table(prob, cands, n_pilot=6)
+    for c in cands:
+        for k in ("Z", "ZZ"):
+            assert cons.eps[c][k] >= naive.eps[c][k] - 1e-15
+            assert abs(cons.cross[c][k]) <= cons.eps[c][k] * cons.s[k] + 1e-12       # Cauchy-Schwarz
+    model = attenuation_from_calibration(8, 5e-3, 5e-4)
+    c = Candidate(2, 8)
+    quad = predict_error(c, model, cons, 8, 10**9, signed=False)
+    assert quad["total"] == pytest.approx(np.hypot(*[np.sqrt(sum(w * x**2 for w, x in zip((8, 7), v)) / 15) for v in (
+        [model.f(k, c.zz_layers) * cons.eps[c][k] for k in ("Z", "ZZ")], [(1 - model.f(k, c.zz_layers)) * cons.s[k] for k in ("Z", "ZZ")])]), rel=1e-6)
+    # the known failure of the naive pilot: coarse first-order step at t = 4 looks accurate on 6 qubits only
+    bad = Candidate(1, 6)
+    true = loss(trotter_observables(prob, bad), exact_observables(prob))
+    assert max(naive.eps[bad].values()) < 0.3 * true < max(cons.eps[bad].values()) * 1.5
 
 
 def test_benchmark_is_reproducible_and_oracle_is_a_lower_bound():

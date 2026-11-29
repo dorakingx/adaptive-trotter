@@ -1,0 +1,476 @@
+{
+ "seed": 0,
+ "trotter_orders": {
+  "J": 1.0,
+  "h": 1.0,
+  "t": 2.0,
+  "init": "up",
+  "n_list": [
+   4,
+   6,
+   8
+  ],
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "steps": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "cost_n": 8,
+  "cost_steps": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "corr_n": 8,
+  "corr_tmax": 3.0,
+  "corr_nt": 13
+ },
+ "noise_sweep": {
+  "n": 6,
+  "J": 1.0,
+  "h": 1.0,
+  "init": "up",
+  "t_list": [
+   2.0
+  ],
+  "p2_list": [
+   0.0,
+   0.001,
+   0.01
+  ],
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "steps": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "max_cz": 800
+ },
+ "adaptive": {
+  "J": 1.0,
+  "h": 1.0,
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "budget": 20000,
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "mirror_shots": 1000,
+  "cal_shots": 1000,
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32
+  ],
+  "max_cz": 700,
+  "n_seeds": 5,
+  "n_pilot": 4,
+  "workers": 4,
+  "groups": [
+   {
+    "name": "depolarizing+readout",
+    "n_list": [
+     6
+    ],
+    "t_list": [
+     1.0,
+     3.0
+    ],
+    "init_list": [
+     "up"
+    ],
+    "noise_list": [
+     {
+      "p2": 0.001,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     },
+     {
+      "p2": 0.01,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "floquet": {
+  "J": 1.0,
+  "h": 1.0,
+  "init": "up",
+  "tau_z": 0.7853981633974483,
+  "tau_x": 0.35,
+  "n_noisy": 6,
+  "n_periods": 12,
+  "shots": 8192,
+  "n_seeds": 5,
+  "cal_shots": 2000,
+  "mirror_shots": 2000,
+  "noise": {
+   "p2": 0.005,
+   "readout": [
+    0.01,
+    0.02
+   ]
+  },
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   6
+  ],
+  "sweep_periods": 5,
+  "theta_h_list": [
+   0.0,
+   0.39269908169872414,
+   0.7853981633974483,
+   1.1780972450961724,
+   1.5707963267948966
+  ],
+  "n_statevector": 12,
+  "n_periods_big": 12,
+  "n_free_fermion": [
+   12,
+   50
+  ],
+  "n_mps": 0,
+  "n_periods_mps": 0,
+  "mps_periods": [],
+  "mps_bond_dims": []
+ },
+ "scaling": {
+  "J": 1.0,
+  "h": 1.0,
+  "t": 2.0,
+  "init": "up",
+  "n_statevector": [
+   4,
+   6,
+   8,
+   10
+  ],
+  "n_free_fermion": [
+   8,
+   16,
+   32,
+   64
+  ],
+  "settings": [
+   [
+    1,
+    8
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  "n_noisy": [
+   4,
+   6
+  ],
+  "p2_list": [
+   0.001
+  ],
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32
+  ],
+  "max_layers": 40,
+  "fixed": [
+   2,
+   8
+  ],
+  "n_pilot": 4,
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "n_trajectory": [],
+  "traj_shots": 500
+ },
+ "attenuation": {
+  "J": 1.0,
+  "h": 1.0,
+  "init": "up",
+  "n_list": [
+   6
+  ],
+  "t_list": [
+   1.0,
+   3.0
+  ],
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "noise_list": [
+   {
+    "p2": 0.001
+   },
+   {
+    "p2": 0.01
+   }
+  ],
+  "candidates": [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "symmetry": {
+  "n": 6,
+  "J": 1.0,
+  "h": 1.0,
+  "p2_list": [
+   0.001,
+   0.01
+  ],
+  "t_list": [
+   1.0
+  ],
+  "settings": [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    8
+   ]
+  ],
+  "shots": 8192,
+  "n_seeds": 5
+ },
+ "hardware_model": {
+  "J": 1.0,
+  "h": 1.0,
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "budget": 20000,
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "mirror_shots": 1000,
+  "cal_shots": 1000,
+  "calibration_file": "iqm_garnet_calibration_2026-11-29.json",
+  "n": 6,
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16
+  ],
+  "max_cz": 400,
+  "n_seeds": 3,
+  "n_pilot": 4,
+  "workers": 4,
+  "t_list": [
+   1.0
+  ],
+  "init_list": [
+   "up"
+  ],
+  "chain_t_list": [
+   1.0
+  ]
+ },
+ "recover_curve": {
+  "J": 1.0,
+  "h": 1.0,
+  "init": "up",
+  "noise": {
+   "p2": 0.005733,
+   "p1": 0.0008,
+   "readout": [
+    0.0102,
+    0.0102
+   ],
+   "label": "IQM Garnet median calibration (virtual)"
+  },
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "budget": 20000,
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "mirror_shots": 1000,
+  "cal_shots": 1000,
+  "n": 6,
+  "times": [
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16
+  ],
+  "max_cz": 400,
+  "n_pilot": 4,
+  "n_seeds": 3
+ },
+ "heldout": {
+  "J": 1.0,
+  "h": 1.0,
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "budget": 20000,
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "mirror_shots": 1000,
+  "cal_shots": 1000,
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32
+  ],
+  "max_cz": 700,
+  "n_seeds": 5,
+  "n_pilot": 4,
+  "workers": 4,
+  "groups": [
+   {
+    "name": "held-out couplings",
+    "n_list": [
+     6
+    ],
+    "t_list": [
+     1.5
+    ],
+    "init_list": [
+     "up"
+    ],
+    "h_list": [
+     0.5,
+     1.5
+    ],
+    "noise_list": [
+     {
+      "p2": 0.005,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

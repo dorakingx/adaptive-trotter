@@ -1,0 +1,182 @@
+{
+ "run_id": "adaptive-full-20261129-125518",
+ "experiment": "adaptive",
+ "mode": "full",
+ "command": "simulation/experiments/run_experiments.py --mode full adaptive scaling hardware_model recover_curve",
+ "started": "2026-11-29T12:55:18.714778+09:00",
+ "git_commit": "84190f06ff96794da28e122fd1c131fa4b2998b1-dirty",
+ "seed": 0,
+ "versions": {
+  "python": "3.12.3",
+  "qiskit": "2.1.2",
+  "qiskit-aer": "0.17.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "adaptive-trotter": "0.1.0",
+  "iqm-client": "37.0.0"
+ },
+ "hardware": {
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu_count": 12,
+  "cpu": "Apple M2 Pro",
+  "memory_gb": 16.0
+ },
+ "params": {
+  "J": 1.0,
+  "h": 1.0,
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "budget": 20000,
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "mirror_shots": 1000,
+  "cal_shots": 1000,
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "max_cz": 1200,
+  "n_seeds": 10,
+  "n_pilot": 6,
+  "workers": 6,
+  "groups": [
+   {
+    "name": "depolarizing+readout",
+    "n_list": [
+     8
+    ],
+    "t_list": [
+     0.5,
+     1.0,
+     2.0,
+     3.0,
+     4.0
+    ],
+    "init_list": [
+     "up",
+     "neel"
+    ],
+    "noise_list": [
+     {
+      "p2": 0.0001,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     },
+     {
+      "p2": 0.001,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     },
+     {
+      "p2": 0.005,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     },
+     {
+      "p2": 0.01,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     }
+    ]
+   },
+   {
+    "name": "other noise",
+    "n_list": [
+     8
+    ],
+    "t_list": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "init_list": [
+     "up"
+    ],
+    "noise_list": [
+     {
+      "p2": 0.001,
+      "t1": 40.0,
+      "t2": 20.0,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     },
+     {
+      "p2": 0.001,
+      "overrot": 0.02,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     },
+     {
+      "p2": 0.001
+     }
+    ]
+   },
+   {
+    "name": "size transfer (N=10, pilot N=6)",
+    "n_list": [
+     10
+    ],
+    "t_list": [
+     1.0,
+     2.0
+    ],
+    "init_list": [
+     "up"
+    ],
+    "noise_list": [
+     {
+      "p2": 0.001,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     },
+     {
+      "p2": 0.01,
+      "readout": [
+       0.01,
+       0.02
+      ]
+     }
+    ],
+    "max_cz": 600
+   }
+  ]
+ },
+ "errors": [],
+ "runtime_seconds": 17.033730041934177,
+ "finished": "2026-11-29T12:55:35.849304+09:00",
+ "status": "ok"
+}

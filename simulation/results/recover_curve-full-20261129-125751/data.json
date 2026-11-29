@@ -1,0 +1,620 @@
+{
+ "rows": [
+  {
+   "t": 0.25,
+   "Mz_exact": 0.8853462660807627,
+   "chosen": [
+    "p=1, r=2 zne_exp",
+    "p=1, r=2 rescale",
+    "p=1, r=2 rescale",
+    "p=1, r=2 rescale",
+    "p=1, r=2 zne_exp",
+    "p=1, r=2 zne_exp",
+    "p=1, r=2 rescale",
+    "p=1, r=2 zne_exp",
+    "p=1, r=2 rescale",
+    "p=1, r=2 rescale"
+   ],
+   "chosen_mode": "p=1, r=2 rescale",
+   "cz_fixed": 14,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.8387637499999998,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.8705254321263599,
+    "NAT + EM": 0.8899391491209807
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0009073092468637233,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.0030013856666882915,
+    "NAT + EM": 0.016639953825973833
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.06311666005987895,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.02684993940220228,
+    "NAT + EM": 0.02358786063373248
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.001322828086325,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.003682716755461098,
+    "NAT + EM": 0.009461899092789123
+   }
+  },
+  {
+   "t": 0.5,
+   "Mz_exact": 0.6371691844183531,
+   "chosen": [
+    "p=1, r=4 rescale",
+    "p=1, r=4 rescale",
+    "p=1, r=4 rescale",
+    "p=1, r=4 rescale",
+    "p=1, r=4 rescale",
+    "p=1, r=4 rescale",
+    "p=1, r=4 rescale",
+    "p=1, r=4 rescale",
+    "p=1, r=4 rescale",
+    "p=1, r=4 rescale"
+   ],
+   "chosen_mode": "p=1, r=4 rescale",
+   "cz_fixed": 28,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.57534125,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.6141566999040788,
+    "NAT + EM": 0.6333787575057024
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0021783263995043918,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.007046681707571842,
+    "NAT + EM": 0.0058872170996500245
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.07569288546715386,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.037842046696049965,
+    "NAT + EM": 0.01808073448609677
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0028365887203537178,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.0072064626575538,
+    "NAT + EM": 0.003762041148077131
+   }
+  },
+  {
+   "t": 0.75,
+   "Mz_exact": 0.40520942651523867,
+   "chosen": [
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale"
+   ],
+   "chosen_mode": "p=1, r=6 rescale",
+   "cz_fixed": 56,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.34333749999999996,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.3795920678573376,
+    "NAT + EM": 0.38667694099997646
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.003982805927427991,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.007852215322532238,
+    "NAT + EM": 0.006489904312010035
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.07891660844967643,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.03812681030732394,
+    "NAT + EM": 0.023089514411295243
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.002067950168376358,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.004832234255383972,
+    "NAT + EM": 0.003663104373622017
+   }
+  },
+  {
+   "t": 1.0,
+   "Mz_exact": 0.2391126754418674,
+   "chosen": [
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=6 rescale"
+   ],
+   "chosen_mode": "p=1, r=6 rescale",
+   "cz_fixed": 70,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.18727375,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.21585694185275908,
+    "NAT + EM": 0.21346291402149645
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.00315896788920053,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.009274255658890673,
+    "NAT + EM": 0.005230774582102889
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.0886618640289147,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.038520064248383876,
+    "NAT + EM": 0.02434043424628406
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.001567445701829314,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.006312020021694231,
+    "NAT + EM": 0.0038125778567922397
+   }
+  },
+  {
+   "t": 1.25,
+   "Mz_exact": 0.1285409064694295,
+   "chosen": [
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=6 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale"
+   ],
+   "chosen_mode": "p=1, r=8 rescale",
+   "cz_fixed": 84,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.08657249999999998,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.11131112672860048,
+    "NAT + EM": 0.09863902176648146
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0028736337333302065,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.00933323714447964,
+    "NAT + EM": 0.006801122720157287
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.0913823059837558,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.03820941050880046,
+    "NAT + EM": 0.030716566652201995
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.001466338153683432,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.002917516941753851,
+    "NAT + EM": 0.004583074221054528
+   }
+  },
+  {
+   "t": 1.5,
+   "Mz_exact": 0.06455168592749513,
+   "chosen": [
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale",
+    "p=1, r=8 rescale"
+   ],
+   "chosen_mode": "p=1, r=8 rescale",
+   "cz_fixed": 112,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.0349875,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.049001981822350466,
+    "NAT + EM": 0.044594331988000224
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0031042365763939914,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.010894873744152354,
+    "NAT + EM": 0.006239819962536073
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.09664982913851239,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.041154454285464395,
+    "NAT + EM": 0.024934586780099435
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0017243871363836316,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.005282449559252638,
+    "NAT + EM": 0.0036110446635502966
+   }
+  },
+  {
+   "t": 1.75,
+   "Mz_exact": 0.034332512958820394,
+   "chosen": [
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale"
+   ],
+   "chosen_mode": "p=1, r=12 rescale",
+   "cz_fixed": 126,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.014938749999999997,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.020235799911420896,
+    "NAT + EM": 0.017053966641622526
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0027818137693278785,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.006602909672759097,
+    "NAT + EM": 0.006391979502873411
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.10613530435762301,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.042219698413066255,
+    "NAT + EM": 0.037063207670499615
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0020306464996759327,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.006896528052680364,
+    "NAT + EM": 0.005727213434897051
+   }
+  },
+  {
+   "t": 2.0,
+   "Mz_exact": 0.019500237145613893,
+   "chosen": [
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale"
+   ],
+   "chosen_mode": "p=1, r=12 rescale",
+   "cz_fixed": 140,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.011163749999999986,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.011529894650268093,
+    "NAT + EM": 0.01338127692668718
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.003832488357958692,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.007808848024964727,
+    "NAT + EM": 0.005729289003100745
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.11144559633619613,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.0392795443012843,
+    "NAT + EM": 0.031594541100248105
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0017409168719120854,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.0054438411046733,
+    "NAT + EM": 0.005645799891732601
+   }
+  },
+  {
+   "t": 2.25,
+   "Mz_exact": 0.008299917643084213,
+   "chosen": [
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale",
+    "p=1, r=12 rescale"
+   ],
+   "chosen_mode": "p=1, r=12 rescale",
+   "cz_fixed": 154,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.00569875,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.0062082126442243495,
+    "NAT + EM": 0.009210275751504123
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0023688843043133726,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.005174294796612932,
+    "NAT + EM": 0.005950211369014359
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.11473135741420926,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.044247515951747626,
+    "NAT + EM": 0.03309655318385825
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0023016296508791747,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.007408774662201194,
+    "NAT + EM": 0.005790602661686714
+   }
+  },
+  {
+   "t": 2.5,
+   "Mz_exact": -0.0013101880739620686,
+   "chosen": [
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale"
+   ],
+   "chosen_mode": "p=1, r=16 rescale",
+   "cz_fixed": 168,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": -0.0003324999999999964,
+    "Fixed ST2 (dt=0.2) + ZNE": -0.0011333319250167511,
+    "NAT + EM": -0.0025305738330930567
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0026009226461221426,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.010192774939522553,
+    "NAT + EM": 0.009375272846905949
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.12393330615268738,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.04998719798584811,
+    "NAT + EM": 0.05397809605017041
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0023432689277373448,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.008988898608066067,
+    "NAT + EM": 0.013690707093201412
+   }
+  },
+  {
+   "t": 2.75,
+   "Mz_exact": -0.005740303575627044,
+   "chosen": [
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale"
+   ],
+   "chosen_mode": "p=1, r=16 rescale",
+   "cz_fixed": 196,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": -0.003900000000000012,
+    "Fixed ST2 (dt=0.2) + ZNE": -0.012251280611190695,
+    "NAT + EM": -0.011067264218833004
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0038616121777194506,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.008100217613470425,
+    "NAT + EM": 0.008820519665723125
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.13597058801139913,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.048714769502353275,
+    "NAT + EM": 0.06422891343762974
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0017998261806617775,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.008242056032808977,
+    "NAT + EM": 0.008935906805117152
+   }
+  },
+  {
+   "t": 3.0,
+   "Mz_exact": -0.003369280889652994,
+   "chosen": [
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale"
+   ],
+   "chosen_mode": "p=1, r=16 rescale",
+   "cz_fixed": 210,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": -0.0067487499999999995,
+    "Fixed ST2 (dt=0.2) + ZNE": -0.011472764694273867,
+    "NAT + EM": -0.01397072094680311
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0028235704962373894,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.008208855471886657,
+    "NAT + EM": 0.006318247762803196
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.13781227108492955,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.05060486275918956,
+    "NAT + EM": 0.05617967666946592
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0017353327693399895,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.006640557224203087,
+    "NAT + EM": 0.008601370201388481
+   }
+  },
+  {
+   "t": 3.25,
+   "Mz_exact": 0.0007433561498374308,
+   "chosen": [
+    "p=1, r=16 rescale",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 rescale",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp"
+   ],
+   "chosen_mode": "p=1, r=16 rescale",
+   "cz_fixed": 224,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": -0.0012050000000000077,
+    "Fixed ST2 (dt=0.2) + ZNE": -0.008743464792957715,
+    "NAT + EM": -0.0033852080804495496
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0029764305617448667,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.006578605008740016,
+    "NAT + EM": 0.007242977522472383
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.14802033988051908,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.054597565105082645,
+    "NAT + EM": 0.060634525941352026
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0007720030536177987,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.011927160122786577,
+    "NAT + EM": 0.013583465261289044
+   }
+  },
+  {
+   "t": 3.5,
+   "Mz_exact": 0.0012085106975860739,
+   "chosen": [
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp",
+    "p=1, r=16 zne_exp"
+   ],
+   "chosen_mode": "p=1, r=16 zne_exp",
+   "cz_fixed": 252,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": -8.74999999999973e-05,
+    "Fixed ST2 (dt=0.2) + ZNE": -0.0071868369102427694,
+    "NAT + EM": 0.0012252794834646768
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0037996710383926555,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.005143581059533621,
+    "NAT + EM": 0.012982862574617353
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.16882172966324932,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.06737858200061822,
+    "NAT + EM": 0.06708020156684989
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0021804179099073856,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.004298321528992385,
+    "NAT + EM": 0.00782634520387947
+   }
+  },
+  {
+   "t": 3.75,
+   "Mz_exact": 0.00046125407364990597,
+   "chosen": [
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale",
+    "p=1, r=16 rescale"
+   ],
+   "chosen_mode": "p=1, r=16 rescale",
+   "cz_fixed": 266,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.002372500000000002,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.0018600885858975527,
+    "NAT + EM": -0.0019121950248069124
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0018639097945507494,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.007763906042605627,
+    "NAT + EM": 0.008891635889359305
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.1945470954343922,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.07963070916376527,
+    "NAT + EM": 0.04243778052430934
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0019194885216193564,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.00933793252483183,
+    "NAT + EM": 0.01334122934302134
+   }
+  },
+  {
+   "t": 4.0,
+   "Mz_exact": 0.0021317287684136967,
+   "chosen": [
+    "p=1, r=24 rescale",
+    "p=1, r=24 rescale",
+    "p=1, r=24 rescale",
+    "p=1, r=24 rescale",
+    "p=1, r=24 rescale",
+    "p=1, r=24 rescale",
+    "p=1, r=24 rescale",
+    "p=1, r=24 rescale",
+    "p=1, r=24 rescale",
+    "p=1, r=24 rescale"
+   ],
+   "chosen_mode": "p=1, r=24 rescale",
+   "cz_fixed": 280,
+   "Mz_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.0009387500000000131,
+    "Fixed ST2 (dt=0.2) + ZNE": -0.0030429456617580746,
+    "NAT + EM": -0.002752448289271324
+   },
+   "Mz_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.002169168827633711,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.008434321348077888,
+    "NAT + EM": 0.00656651492123984
+   },
+   "loss_mean": {
+    "Fixed LT1 (dt=0.2), raw": 0.25031437029378834,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.12352518665126824,
+    "NAT + EM": 0.05972090346884325
+   },
+   "loss_std": {
+    "Fixed LT1 (dt=0.2), raw": 0.0015982566540643304,
+    "Fixed ST2 (dt=0.2) + ZNE": 0.012517259784536598,
+    "NAT + EM": 0.012696598076767159
+   }
+  }
+ ],
+ "n": 8,
+ "noise": "IQM Garnet median calibration (virtual)",
+ "budget": 20000,
+ "methods": [
+  "Fixed LT1 (dt=0.2), raw",
+  "Fixed ST2 (dt=0.2) + ZNE",
+  "NAT + EM"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "run_id": "noise_sweep-full-20261129-123645",
+ "experiment": "noise_sweep",
+ "mode": "full",
+ "command": "simulation/experiments/run_experiments.py --mode full trotter_orders noise_sweep attenuation symmetry scaling floquet",
+ "started": "2026-11-29T12:36:45.915163+09:00",
+ "git_commit": "84190f06ff96794da28e122fd1c131fa4b2998b1-dirty",
+ "seed": 0,
+ "versions": {
+  "python": "3.12.3",
+  "qiskit": "2.1.2",
+  "qiskit-aer": "0.17.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "adaptive-trotter": "0.1.0",
+  "iqm-client": "37.0.0"
+ },
+ "hardware": {
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu_count": 12,
+  "cpu": "Apple M2 Pro",
+  "memory_gb": 16.0
+ },
+ "params": {
+  "n": 8,
+  "J": 1.0,
+  "h": 1.0,
+  "init": "up",
+  "t_list": [
+   1.0,
+   2.0,
+   4.0
+  ],
+  "p2_list": [
+   0.0,
+   0.0001,
+   0.001,
+   0.005,
+   0.01
+  ],
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "steps": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "max_cz": 1900
+ },
+ "errors": [],
+ "runtime_seconds": 542.9917512079701,
+ "finished": "2026-11-29T12:45:49.046233+09:00",
+ "status": "ok"
+}

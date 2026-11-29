@@ -1,0 +1,115 @@
+{
+ "run_id": "scaling-full-20261129-125535",
+ "experiment": "scaling",
+ "mode": "full",
+ "command": "simulation/experiments/run_experiments.py --mode full adaptive scaling hardware_model recover_curve",
+ "started": "2026-11-29T12:55:35.944255+09:00",
+ "git_commit": "84190f06ff96794da28e122fd1c131fa4b2998b1-dirty",
+ "seed": 0,
+ "versions": {
+  "python": "3.12.3",
+  "qiskit": "2.1.2",
+  "qiskit-aer": "0.17.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "adaptive-trotter": "0.1.0",
+  "iqm-client": "37.0.0"
+ },
+ "hardware": {
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu_count": 12,
+  "cpu": "Apple M2 Pro",
+  "memory_gb": 16.0
+ },
+ "params": {
+  "J": 1.0,
+  "h": 1.0,
+  "t": 2.0,
+  "init": "up",
+  "n_statevector": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "n_free_fermion": [
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "settings": [
+   [
+    1,
+    8
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  "n_noisy": [
+   4,
+   6,
+   8,
+   10
+  ],
+  "p2_list": [
+   0.001,
+   0.01
+  ],
+  "orders": [
+   1,
+   2,
+   4
+  ],
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32
+  ],
+  "max_layers": 40,
+  "fixed": [
+   2,
+   8
+  ],
+  "n_pilot": 6,
+  "mirror_ks": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "n_trajectory": [
+   12,
+   14,
+   16
+  ],
+  "traj_shots": 2000
+ },
+ "errors": [],
+ "runtime_seconds": 118.48109537491109,
+ "finished": "2026-11-29T12:57:34.523285+09:00",
+ "status": "ok"
+}

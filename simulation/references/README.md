@@ -114,3 +114,5 @@ Additional verified entries related to item 20 (in the `.bib`, less central):
   - K. R. Fratus et al., "Describing Trotterized Time Evolutions on Noisy Quantum Computers via Static Effective Lindbladians", Quantum 9, 1854 (2025), arXiv:2210.11371.
   - E. Granet, H. Dreyer, "Dilution of error in digital Hamiltonian simulation", PRX Quantum 6, 010333 (2025), arXiv:2409.04254.
   - The DOIs and journal references for these three come from the arXiv records only and were not cross-checked against Crossref.
+
+- `layden2022` — D. Layden, "First-Order Trotter Error from a Second-Order Perspective", Phys. Rev. Lett. 128, 210501 (2022). https://doi.org/10.1103/PhysRevLett.128.210501 — verified via the Crossref API (title, author, journal, volume, article number) on 2026-11-29. Relevance: explains why first-order formulas can show second-order accuracy, which we observe for Z-basis states and Z-diagonal observables.

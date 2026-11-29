@@ -107,19 +107,50 @@ class PilotTable:
     eps: Dict[Candidate, Dict[str, float]]      # per observable class RMS Trotter error
     s: Dict[str, float]                          # RMS magnitude of the exact observables
     seconds: float = 0.0
+    # signed correlation <delta_T * O_exact> between Trotter error and signal (0 if pilot sizes disagree on its sign)
+    cross: Dict[Candidate, Dict[str, float]] = field(default_factory=dict)
 
 
-def pilot_trotter_table(problem: Problem, candidates: Iterable[Candidate], n_pilot: int = 6) -> PilotTable:
-    """Trotter error of each candidate on a small classical pilot chain (no quantum resources)."""
+def pilot_trotter_table(problem: Problem, candidates: Iterable[Candidate], n_pilot: int = 6,
+                        sizes: Optional[Sequence[int]] = None, envelope: bool = True) -> PilotTable:
+    """Conservative Trotter-error surrogate from small classical pilot chains (no quantum resources).
+
+    For every candidate the surrogate is the *maximum* of the Trotter error over the pilot sizes
+    ``sizes`` (default: n_pilot-2, n_pilot-1, n_pilot), followed by a monotone envelope in the number of
+    steps (a coarser step is never trusted to be more accurate than a finer one of the same order).
+
+    Rationale: a single pilot size can underestimate the error by an order of magnitude once the light
+    cone exceeds the pilot (2 J t > N_pilot) and the step is coarse, through accidental finite-size
+    cancellations.  ``sizes=(n_pilot,), envelope=False`` reproduces the naive single-size pilot.
+    """
     t0 = time.perf_counter()
-    pp = replace(problem, n=min(n_pilot, problem.n))
-    ex = exact_observables(pp)
-    eps = {}
-    for c in candidates:
-        tr = trotter_observables(pp, c)
-        eps[c] = {k: sv.rmse(tr[k], ex[k]) for k in OBS}
-    s = {k: float(np.sqrt(np.mean(ex[k] ** 2))) for k in OBS}
-    return PilotTable(pp.n, eps, s, time.perf_counter() - t0)
+    cands = list(candidates)
+    top = min(n_pilot, problem.n)
+    if sizes is None:
+        sizes = sorted({max(3, top - 2), max(3, top - 1), top})
+    sizes = [min(m, problem.n) for m in sizes]
+    eps = {c: {k: 0.0 for k in OBS} for c in cands}
+    xs = {c: {k: [] for k in OBS} for c in cands}
+    s = {}
+    for m in sizes:
+        pp = replace(problem, n=m)
+        ex = exact_observables(pp)
+        for c in cands:
+            tr = trotter_observables(pp, c)
+            for k in OBS:
+                eps[c][k] = max(eps[c][k], sv.rmse(tr[k], ex[k]))
+                xs[c][k].append(float(np.mean((tr[k] - ex[k]) * ex[k])))
+        if m == max(sizes):
+            s = {k: float(np.sqrt(np.mean(ex[k] ** 2))) for k in OBS}
+    # cross term: credited only if all pilot sizes agree on its sign, and then with the smallest magnitude
+    cross = {c: {k: (float(np.sign(v[0]) * min(abs(x) for x in v)) if all(np.sign(x) == np.sign(v[0]) for x in v) else 0.0)
+                 for k, v in xs[c].items()} for c in cands}
+    if envelope:
+        raw = {c: dict(v) for c, v in eps.items()}
+        for c in cands:
+            for k in OBS:
+                eps[c][k] = max(raw[c2][k] for c2 in cands if c2.order == c.order and c2.r >= c.r)
+    return PilotTable(max(sizes), eps, s, time.perf_counter() - t0, cross)
 
 
 def fit_power_law(steps: Sequence[int], errors: Sequence[float], t: float, order: int,
@@ -247,20 +278,33 @@ def fit_attenuation(points: Sequence[Dict[str, float]], tag: str = "raw", n_obs:
 
 # ----------------------------------------------------------------------------- 3. error predictor
 def predict_error(cand: Candidate, model: AttenuationModel, pilot: PilotTable, n: int, shots: int,
-                  mitigation: str = "none", zne_scales: Sequence[int] = (1, 3)) -> Dict[str, float]:
-    """Predicted RMSE of the local-observable vector for one (candidate, mitigation) setting."""
+                  mitigation: str = "none", zne_scales: Sequence[int] = (1, 3), signed: bool = True) -> Dict[str, float]:
+    """Predicted RMSE of the local-observable vector for one (candidate, mitigation) setting.
+
+    Systematic part.  If the estimator returns g * O_trotter (g = f without mitigation, g = sum_c w_c f^c
+    for linear ZNE, g = 1 for rescaling / exponential ZNE within the model), the error of observable i is
+    g * delta_i - (1 - g) * O_i with delta = Trotter error, hence
+
+        E_sys^2 = g^2 T^2 - 2 g (1 - g) X + (1 - g)^2 S^2,     T^2 = <delta^2>, S^2 = <O^2>, X = <delta O>.
+
+    ``signed=True`` keeps the cross term X from the pilot (Trotter error and damping can partially
+    cancel or add up); ``signed=False`` drops it (errors added in quadrature).
+    """
     L = cand.zz_layers
     weights = {"Z": n, "ZZ": n - 1}
-    tot = {"trotter": 0.0, "bias": 0.0, "stat": 0.0}
+    tot = {"trotter": 0.0, "bias": 0.0, "stat": 0.0, "sys": 0.0}
     for k in OBS:
         s = pilot.s[k]
         eT = pilot.eps[cand][k]
+        X = pilot.cross.get(cand, {}).get(k, 0.0) if signed else 0.0
         f1 = model.f(k, L)
+        extra = 0.0                      # calibration-uncertainty bias of model-based mitigation
         if mitigation == "none":
-            bias = (1 - f1) * s
+            g = f1
             var = (1 - (f1 * s) ** 2) / shots
         elif mitigation == "rescale":
-            bias = model.rel_sigma(k, L) * s
+            g = 1.0
+            extra = model.rel_sigma(k, L) * s
             var = (1 - (f1 * s) ** 2) / (shots * f1**2)
         elif mitigation in ("zne_linear", "zne_exp"):
             sc = np.asarray(zne_scales, dtype=float)
@@ -268,20 +312,22 @@ def predict_error(cand: Candidate, model: AttenuationModel, pilot: PilotTable, n
             v = (1 - y**2) / (shots / len(sc))
             w = M.zne_weights(sc, "linear")
             if mitigation == "zne_linear":
-                est = float(w @ y)
+                g = float(w @ y) / s if s > 0 else 1.0
                 var = float(np.sum(w**2 * v))
             else:
                 est = float(np.exp(w @ np.log(np.clip(y, 1e-12, None))))
+                g = est / s if s > 0 else 1.0
                 var = float(est**2 * np.sum(w**2 * v / np.clip(y, 1e-12, None) ** 2))
-            bias = abs(est - s)
         else:
             raise ValueError(mitigation)
+        sys2 = max(g * g * eT**2 - 2 * g * (1 - g) * X + (1 - g) ** 2 * s**2, 0.0) + extra**2
         tot["trotter"] += weights[k] * eT**2
-        tot["bias"] += weights[k] * bias**2
+        tot["bias"] += weights[k] * (((1 - g) * s) ** 2 + extra**2)
+        tot["sys"] += weights[k] * sys2
         tot["stat"] += weights[k] * min(var, 4.0)
     wsum = sum(weights.values())
-    out = {k: float(np.sqrt(v / wsum)) for k, v in tot.items()}
-    out["total"] = float(np.sqrt(sum(tot.values()) / wsum))
+    out = {k: float(np.sqrt(tot[k] / wsum)) for k in ("trotter", "bias", "stat")}
+    out["total"] = float(np.sqrt((tot["sys"] + tot["stat"]) / wsum))
     return out
 
 
@@ -294,9 +340,9 @@ class Selection:
 
 
 def select(candidates: Sequence[Candidate], model: AttenuationModel, pilot: PilotTable, n: int, shots: int,
-           mitigations: Sequence[str] = ("none",), zne_scales: Sequence[int] = (1, 3)) -> Selection:
+           mitigations: Sequence[str] = ("none",), zne_scales: Sequence[int] = (1, 3), signed: bool = True) -> Selection:
     """Arg-min of the predicted error over candidates x mitigation settings."""
-    table = {(c, m): predict_error(c, model, pilot, n, shots, m, zne_scales) for c in candidates for m in mitigations}
+    table = {(c, m): predict_error(c, model, pilot, n, shots, m, zne_scales, signed) for c in candidates for m in mitigations}
     # ties (e.g. noiseless) are broken towards the cheaper circuit
     (c, m) = min(table, key=lambda cm: (round(table[cm]["total"], 12), cm[0].zz_layers))
     return Selection(c, m, table[(c, m)], table)
@@ -347,6 +393,7 @@ def fixed_baselines(t: float) -> Dict[str, Candidate]:
 
 
 def benchmark_condition(problem: Problem, runner: Runner, candidates: Sequence[Candidate], budget: int = 20000,
+                        pilot_sizes: Optional[Sequence[int]] = None, pilot_envelope: bool = True,
                         seeds: Sequence[int] = tuple(range(10)), n_pilot: int = 6,
                         mirror_ks: Sequence[int] = (1, 2, 4, 8, 16), mirror_shots: int = 1000, cal_shots: int = 1000,
                         zne_scales: Sequence[int] = (1, 3), noise_oblivious_tol: float = 1e-2) -> Dict:
@@ -359,12 +406,13 @@ def benchmark_condition(problem: Problem, runner: Runner, candidates: Sequence[C
     n = problem.n
     ref = exact_observables(problem)
     noise = runner.noise
-    pilot = pilot_trotter_table(problem, candidates, n_pilot)
+    pilot = pilot_trotter_table(problem, candidates, n_pilot, pilot_sizes, pilot_envelope)
     fixed = fixed_baselines(problem.t)
     # noise-oblivious: cheapest candidate whose *pilot* Trotter error is below tolerance
     conv = [c for c in candidates if max(pilot.eps[c].values()) < noise_oblivious_tol]
     fixed["Noise-oblivious (converged)"] = min(conv, key=lambda c: c.zz_layers) if conv else max(candidates, key=lambda c: c.zz_layers)
 
+    pilot_naive = pilot_trotter_table(problem, candidates, n_pilot, sizes=(min(n_pilot, n),), envelope=False)
     cal_model = attenuation_from_calibration(n, noise.p2, noise.p1_eff)
     methods: Dict[str, List[float]] = {}
     chosen: Dict[str, List[str]] = {}
@@ -403,6 +451,12 @@ def benchmark_condition(problem: Problem, runner: Runner, candidates: Sequence[C
         record("NAT (mirror pilot)", loss(run_setting(runner, problem, sel.cand, "none", nat_budget, erng), ref), sel.cand.label())
         extra.setdefault("nat_predicted", []).append(sel.predicted["total"])
 
+        # ablations: quadrature predictor (no cross term); naive single-size pilot without envelope
+        sel = select(candidates, model_raw, pilot, n, nat_budget, ("none",), signed=False)
+        record("NAT, quadrature (ablation)", loss(run_setting(runner, problem, sel.cand, "none", nat_budget, erng), ref), sel.cand.label())
+        sel = select(candidates, model_raw, pilot_naive, n, nat_budget, ("none",), signed=False)
+        record("NAT, single pilot (ablation)", loss(run_setting(runner, problem, sel.cand, "none", nat_budget, erng), ref), sel.cand.label())
+
         sel = select(candidates, model_rm, pilot, n, em_budget, MITIGATIONS, zne_scales)
         est = run_setting(runner, problem, sel.cand, sel.mitigation, em_budget, erng, model_rm, rc, zne_scales)
         record("NAT + EM", loss(est, ref), f"{sel.cand.label()} {sel.mitigation}")
@@ -422,12 +476,21 @@ def benchmark_condition(problem: Problem, runner: Runner, candidates: Sequence[C
                for c in candidates for m in MITIGATIONS}
     c_or = min(raw_mean, key=raw_mean.get)
     cm_or = min(em_mean, key=em_mean.get)
+    # sign-agnostic oracle: true Trotter error and true noise bias of the TARGET, combined in quadrature
+    # (the best one can do without exploiting the relative sign of the two error sources)
+    comp = {}
+    for c in candidates:
+        ideal = trotter_observables(problem, c)
+        noisy = run_setting(runner, problem, c, "none", None, None)
+        comp[c] = (loss(ideal, ref), loss(noisy, ideal))
+    c_q = min(candidates, key=lambda c: comp[c][0] ** 2 + comp[c][1] ** 2)
     for seed in seeds:
         erng = np.random.default_rng(20_000 + seed)
         rc = readout_calibration(runner, n, cal_shots, erng)
         pts = [mirror_attenuation(runner, problem, 2, k, mirror_shots, erng, rc) for k in mirror_ks]
         model_rm = fit_attenuation(pts, "rm", {"Z": n, "ZZ": n - 1}, mirror_shots)
         record("Oracle", loss(run_setting(runner, problem, c_or, "none", budget, erng), ref), c_or.label())
+        record("Oracle, sign-agnostic", loss(run_setting(runner, problem, c_q, "none", budget, erng), ref), c_q.label())
         record("Oracle + EM", loss(run_setting(runner, problem, cm_or[0], cm_or[1], em_budget, erng, model_rm, rc, zne_scales), ref),
                f"{cm_or[0].label()} {cm_or[1]}")
 
@@ -445,6 +508,7 @@ def benchmark_condition(problem: Problem, runner: Runner, candidates: Sequence[C
         "oracle_table_raw": {c.label(): raw_mean[c] for c in candidates},
         "oracle_table_em": {f"{c.label()} {m}": v for (c, m), v in em_mean.items()},
         "trotter_error_target": noiseless_trotter,
+        "noise_bias_target": {c.label(): comp[c][1] for c in candidates},
         "pilot": {"n_pilot": pilot.n_pilot, "seconds": pilot.seconds,
                   "eps": {c.label(): pilot.eps[c] for c in candidates}, "s": pilot.s},
         "circuits": {"candidates": len(candidates), "mirror": len(mirror_ks), "readout_cal": 2},

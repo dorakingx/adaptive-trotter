@@ -1,0 +1,24 @@
+{
+  "device": "IQM Garnet (20 qubits, square lattice 'CRYSTAL 20', native gates PRX and CZ)",
+  "source": "IQM Resonance dashboard (https://resonance.iqm.tech/), 'IQM Garnet benchmarking data' summary tab, read manually on 2026-11-29",
+  "measured": "2026-11-29 11:43 GMT+9",
+  "qccsw_version": "4.8.0-00029278-aa2da2b1",
+  "metrics": {
+    "prx_gate_fidelity":            {"average": 0.9994, "median": 0.9996},
+    "cz_gate_fidelity":             {"average": 0.9954, "median": 0.9957},
+    "two_qubit_clifford_fidelity":  {"average": 0.9900, "median": 0.9910},
+    "t1_us":                        {"average": 44.77, "median": 46.39},
+    "t2_ramsey_us":                 {"average": 11.53, "median": 10.11},
+    "t2_echo_us":                   {"average": 22.32, "median": 21.47},
+    "assignment_error_measure":     {"average": 0.0120, "median": 0.0102},
+    "initialization_error":         {"average": 0.0090, "median": 0.0075}
+  },
+  "limits": {"max_shots_per_circuit": 20000, "max_circuits": 100, "max_total_shots": 2000000},
+  "pricing_credits_per_second": {"pay_as_you_go": 0.5},
+  "derived_virtual_noise_model": {
+    "note": "Device-wide MEDIAN values only (no per-qubit data). Gate infidelities are mapped to depolarizing parameters p = d/(d-1) * (1 - F): p2 = 4/3 * (1 - F_CZ), p1 = 2 * (1 - F_PRX). T1/T2 are NOT added on top, because the reported gate fidelities already include decoherence during the gates (idle errors are neglected). Readout: symmetric assignment error. This is a VIRTUAL model, not a hardware run.",
+    "p2": 0.005733,
+    "p1": 0.0008,
+    "readout": [0.0102, 0.0102]
+  }
+}

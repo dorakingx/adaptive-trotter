@@ -536,9 +536,12 @@ def exp_hardware_model(p: Dict[str, Any]) -> Dict[str, Any]:
     dm = cal["derived_virtual_noise_model"]
     uniform = {"p2": dm["p2"], "p1": dm["p1"], "readout": dm["readout"], "label": "IQM Garnet median calibration 2026-11-29 (virtual)"}
     jobs = [("uniform", uniform, {"n": p["n"], "t": t, "init": init}, common) for t in p["t_list"] for init in p["init_list"]]
-    prof = HW.fake_garnet_profile()
-    ranked = HW.rank_chains(prof, p["n"])
-    picks = {"best chain": ranked[0], "median chain": ranked[len(ranked) // 2], "worst chain": ranked[-1]}
+    try:
+        prof = HW.fake_garnet_profile()
+        ranked = HW.rank_chains(prof, p["n"])
+        picks = {"best chain": ranked[0], "median chain": ranked[len(ranked) // 2], "worst chain": ranked[-1]}
+    except ImportError:          # optional dependency iqm-client missing: skip the per-coupler part
+        prof, ranked, picks = None, [], {}
     for name, (score, chain) in picks.items():
         for t in p["chain_t_list"]:
             jobs.append(("chain", {"chain": list(chain), "label": name}, {"n": p["n"], "t": t, "init": "up"}, common))
@@ -553,7 +556,8 @@ def exp_hardware_model(p: Dict[str, Any]) -> Dict[str, Any]:
             "chains": {"conditions": results[n_uni:], "n_chains": len(ranked),
                        "picks": {k: {"score": v[0], "chain": list(v[1]),
                                      "mean_p2": float(np.mean(HW.chain_noise(prof, v[1]).p2_bonds))} for k, v in picks.items()},
-                       "all_scores": [r[0] for r in ranked]}}
+                       "all_scores": [r[0] for r in ranked],
+                       "skipped": None if prof is not None else "iqm-client not installed"}}
 
 
 # ============================================================================= E9: recover a magnetisation curve

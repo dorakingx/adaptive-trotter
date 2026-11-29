@@ -824,7 +824,7 @@ print(f"\n(1) Uniform Garnet-median model, {s['Oracle']['n_conditions']} conditi
 table([[m, v["gmean_loss"], v["gmean_ratio_to_oracle"], v["gmean_ratio_to_tutorial_rule"]] for m, v in s.items()],
       ["method", "error (geo. mean)", "÷ matching oracle", "÷ tutorial rule"])
 ch = d_hw["chains"]
-print(f"(2) Qubit mapping on the IQMFakeGarnet error profile: {ch['n_chains']} candidate chains")
+print(f"(2) Qubit mapping on the IQMFakeGarnet error profile: {ch['n_chains']} candidate chains" + (f"  [skipped: {ch['skipped']}]" if ch.get("skipped") else ""))
 rows = []
 for c in ch["conditions"]:
     pk = ch["picks"][c["condition"]["group"]]

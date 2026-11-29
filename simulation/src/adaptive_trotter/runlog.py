@@ -60,6 +60,13 @@ def _hardware() -> Dict[str, Any]:
     return info
 
 
+def _command() -> str:
+    """Command line without machine-specific absolute paths (a Jupyter kernel is recorded as 'jupyter-kernel')."""
+    if not sys.argv or "ipykernel" in sys.argv[0]:
+        return "jupyter-kernel"
+    return " ".join([os.path.relpath(sys.argv[0]) if os.path.isabs(sys.argv[0]) else sys.argv[0]] + sys.argv[1:])
+
+
 class _Encoder(json.JSONEncoder):
     def default(self, o):
         if isinstance(o, np.ndarray):
@@ -98,7 +105,7 @@ class RunRecorder:
             "run_id": self.run_id,
             "experiment": name,
             "mode": mode,
-            "command": " ".join(sys.argv),
+            "command": _command(),
             "started": _dt.datetime.now().astimezone().isoformat(),
             "git_commit": _git_commit(),
             "seed": seed,

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-trotter"
+version = "0.1.0"
+description = "Noise-adaptive Trotterization for quantum many-body dynamics (Qiskit Fall Fest 2026 hackathon, Beyond track)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "qiskit>=2.1,<3",
+    "qiskit-aer>=0.17",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab", "nbconvert", "ipykernel"]
+test = ["pytest"]
+# IQM Resonance hardware access and IQM fake backends (pins its own Qiskit version)
+iqm = ["iqm-client[qiskit]>=33"]
+
+[tool.setuptools.packages.find]
+where = ["simulation/src"]
+
+[tool.pytest.ini_options]
+testpaths = ["simulation/tests"]
+addopts = "-q"

@@ -180,8 +180,8 @@ conditions; 20 000 shots per method and condition; 10 seeds. `ε` = two-qubit de
 4.6× worse than the fixed ZNE recipe. (ii) Under amplitude damping the multiplicative attenuation model is
 mis-specified and mirror rescaling loses accuracy at late times. (iii) A single 6-qubit pilot selected a circuit
 with Trotter error 0.29 at t = 4 (it looked like 0.04 on the pilot); this motivated the conservative
-multi-size pilot and is kept as an ablation. (iv) With mitigation NAT remains 1.1–1.4× above the oracle (2.6× in the "other noise" group).
-(v) The two-term model `E ≈ A t^{p+1}/r^p + B ε r` predicts the optimal `r` only within a factor of about 3.
+multi-size pilot and is kept as an ablation. (iv) Mitigation can hurt: at t = 3, ε = 1e-3 the unmitigated NAT choice (0.020) beats NAT + EM (0.030) because Trotter overshoot and damping nearly cancel. (v) With mitigation NAT remains 1.1–1.4× above the oracle (2.6× in the "other noise" group).
+(vi) The two-term model `E ≈ A t^{p+1}/r^p + B ε r` predicts the optimal `r` only within a factor of about 3.
 
 ## Figures
 

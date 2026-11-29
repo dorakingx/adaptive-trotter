@@ -291,14 +291,18 @@ table([[k, float(np.max(np.abs(v - mz_exact)))] for k, v in curves.items()], ["f
 """)
 
 md(r"""
-**Observation (a useful exact identity).** For this initial state and observable, the first-order result of this
-work coincides with the second-order one to machine precision. Reason: $U_2=e^{-iH_{ZZ}\delta/2}\,[\dots]\,e^{+iH_{ZZ}\delta/2}$
-is $U_1$ (with the $X$ layer applied first) conjugated by half a $ZZ$ layer; that half layer only puts a phase on a
-$Z$-basis product state and commutes with every $Z$-diagonal observable. Hence **Lie–Trotter is effectively
-second order for $Z$-basis states and $Z$-type observables** [cf. Layden 2022], with one two-qubit layer fewer.
-Qiskit's `LieTrotter` applies the $ZZ$ terms first (the opposite ordering) and does not benefit. The identity is
-unit-tested (`test_lt1_equals_st2_for_z_basis_states_and_z_observables`) and matters below: a generic
-operator-norm bound would mis-rank the formulas, whereas NAT's observable-specific pilot table gets it right.
+**Observation (a useful exact identity).** For this initial state and observable the two first-order results
+(Qiskit's `LieTrotter`, which applies the $ZZ$ terms first, and this work's ordering, which applies the $X$ layer
+first) and the two second-order results all coincide (table: identical maximum error). Reason: writing
+$A=H_{ZZ}\delta$, $B=H_X\delta$ and $W=e^{-iB}(e^{-iA}e^{-iB})^{r-1}$, one has
+$U_2=e^{-iA/2}\,W\,e^{-iA/2}$, $(e^{-iA}e^{-iB})^r=e^{-iA}W$ and $(e^{-iB}e^{-iA})^r=W e^{-iA}$. A $ZZ$ layer acting
+directly on a $Z$-basis product state is only a phase, and a $ZZ$ layer directly before the measurement commutes
+with every $Z$-diagonal observable, so all three circuits give $\langle z|W^\dagger O\,W|z\rangle$. Hence
+**Lie–Trotter is effectively second order for $Z$-basis states and $Z$-type observables** [cf. Layden 2022], with
+one two-qubit layer fewer than the symmetric formula. The identity is unit-tested
+(`test_lt1_equals_st2_for_z_basis_states_and_z_observables`) and matters below: a generic operator-norm bound would
+mis-rank the formulas, whereas NAT's observable-specific pilot table gets it right. It does not hold for
+$\langle X_i\rangle$ (Fig. 2c).
 
 **Correlations and information spreading.**
 """)
@@ -554,10 +558,10 @@ table(rows, ["t", "ε", "best order", "best r", "best total error"])
 
 md(r"""
 **Reading.** (a) Noise turns the monotone Trotter curve into a U-shape whose minimum moves to *fewer* steps as
-$\varepsilon$ grows. (b) The observed optimum follows the predicted power law $r^*\propto\varepsilon^{-1/(p+1)}$ within the
-resolution of the power-of-two grid, as long as the optimum lies in the asymptotic Trotter regime; the two-term
-formula breaks down when the optimal step is large ($\delta\gtrsim0.5$, pre-asymptotic) or when damping saturates
-($\varepsilon G\gtrsim1$), where it is replaced by $1-e^{-\lambda G}$. (c) Higher order is more *noise sensitive per step*
+$\varepsilon$ grows. (b) The two-term model reproduces the direction and rough size of this shift, but only to within
+a factor of about three in $r^*$ on this power-of-two grid (table); it is unreliable when the optimal step is
+large ($\delta\gtrsim0.5$, pre-asymptotic Trotter error) and it cannot be fitted at all once damping saturates
+($\varepsilon G\gtrsim1$, no linear-response regime; "nan" rows), where the noise term becomes $1-e^{-\lambda G}$. (c) Higher order is more *noise sensitive per step*
 (5 two-qubit layers per fourth-order step) but needs far fewer steps: which order wins depends on $\varepsilon$ and $t$
 (table). This dependence is what a selector must capture.
 
@@ -648,8 +652,9 @@ table(rows, ["noise model", "# circuits", "mirror: predicted/true bias (geo. mea
 
 md(r"""
 For incoherent noise the five mirror circuits predict the noise-induced bias of *all* candidate circuits to
-within a few tens of percent, with no reference solution; the light-cone bound is pessimistic by a factor of
-order two but ranks circuits correctly. **Coherent over-rotation is a blind spot**: the inverse half of a mirror
+within a few tens of percent (worst cases within a factor of two), with no reference solution. The zero-circuit
+light-cone bound is pessimistic by a factor of about two for pure depolarizing noise, and *optimistic* when the
+device has error channels that the reported depolarizing strength does not include (damping, coherent errors). **Coherent over-rotation is a blind spot**: the inverse half of a mirror
 circuit undoes systematic over-rotations of the forward half, so the mirror under-reports the damage (ratio well
 below 1 in the table). Pauli twirling / randomized compiling of the pilot would convert such errors into
 stochastic ones; this is not implemented.
@@ -671,7 +676,8 @@ The parity $P=\prod_iX_i$ commutes with $H$, with every Trotter layer and with $
 therefore legitimate **only** when the initial state is a parity eigenstate (e.g. $|{+}\dots{+}\rangle$) **and** all
 qubits are read in the $X$ basis. It is *not* applicable to the $M_z$ experiments from $|0\dots0\rangle$ or Néel
 states (acceptance exactly 1/2 without noise, verified above), which is why NAT does not use it there. Where
-valid it removes roughly the parity-odd half of the errors at the price of discarding $1-$acceptance of the shots.
+valid, it reduces the error by a factor between about 1.05 (deep circuits, strong noise) and 1.7 (weak
+noise) at the price of discarding $1-$acceptance of the shots (table).
 
 ### 7.6 Where NAT does not help (negative results)
 """)
@@ -694,7 +700,10 @@ is within statistical error and NAT's 5 000 pilot shots are simply a tax; (ii) n
 (amplitude damping pulls $\langle Z\rangle$ towards $+1$ rather than 0, so mirror rescaling, which assumes decay
 towards zero, is mis-specified and its predicted error is too optimistic); (iii) coherent over-rotation, invisible
 to mirror circuits (§7.4); (iv) late times where $M_z\approx0$ and "fortunate" cancellations make some fixed
-setting look good.
+setting look good; (v) **mitigation can hurt**: at $t=3$, $\varepsilon=10^{-3}$ the unmitigated NAT choice has a smaller
+error than NAT + EM (and than the fixed ZNE recipe), because without mitigation the Trotter overshoot and the
+damping nearly cancel, and removing the damping exposes the Trotter error. The predictor models this for the
+unmitigated estimator but ranks the mitigated settings too optimistically there.
 
 **A failure found during development (kept on record).** The first complete benchmark used a single 6-qubit pilot
 and a quadrature predictor. At $t=4$ it selected first order with $r=6$: on 6 qubits that circuit looks accurate
@@ -778,7 +787,7 @@ md(r"""
 **How do we know the large-$N$ numbers are right?** (i) At $N=20$ the state vector and the free-fermion solver
 agree to machine precision for $\langle X\rangle,\langle ZZ\rangle$. (ii) At $N=50$ no state vector exists; the MPS
 results are accepted only where they are converged in $\chi$ *and* agree with the exact free-fermion values of
-the observables that the latter can provide; the table shows the depth beyond which a given $\chi$ fails. $M_z$
+the observables that the latter can provide; the table shows which $\chi$ is sufficient for the 12 periods studied. $M_z$
 (a Jordan–Wigner string, not available from two-point Majorana correlators) inherits its credibility from the
 same converged MPS. (iii) At the Clifford points $\theta_h=0$ and $\pi/2$ the answer is known analytically
 ($M_z=1$ and $0$), a check that works at any size on real hardware. (iv) On a device, mirror circuits and the
